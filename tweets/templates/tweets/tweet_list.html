@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Tweets</title>
+</head>
+<body>
+    <h1>All Tweets</h1>
+    <a href="{% url 'tweet_create' %}">Create Tweet</a>
+    <hr>
+    {% for tweet in tweets %}
+        <p>{{ tweet.content }}</p>
+        {% if tweet.image %}
+            <img src="{{ tweet.image.url }}" width="200">
+        {% endif %}
+        <small>Posted at: {{ tweet.created_at }}</small>
+        <hr>
+    {% empty %}
+        <p>No tweets yet.</p>
+    {% endfor %}
+</body>
+</html>

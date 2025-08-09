@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Tweet</title>
+</head>
+<body>
+    <h1>Post a Tweet</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Post</button>
+    </form>
+    <a href="{% url 'tweet_list' %}">Back to Tweets</a>
+</body>
+</html>
